@@ -1,0 +1,34 @@
+@model ProfileViewModel
+@{
+    ViewData["Title"] = "Profilim";
+}
+
+<h1 class="h3 mb-3">Profilim</h1>
+
+<div class="card shadow-sm col-lg-6">
+    <div class="card-body">
+        <!-- Kullanıcının kendi bilgileri (sadece gösterim) -->
+        <dl class="row mb-4">
+            <dt class="col-sm-4">Ad Soyad</dt>
+            <dd class="col-sm-8">@Model.FullName</dd>
+
+            <dt class="col-sm-4">E-posta</dt>
+            <dd class="col-sm-8">@Model.Email</dd>
+
+            <!-- Departman boşsa "-" gösterilir -->
+            <dt class="col-sm-4">Departman</dt>
+            <dd class="col-sm-8">@(string.IsNullOrEmpty(Model.Department) ? "-" : Model.Department)</dd>
+
+            <!-- Rol adı RoleHelper ile Türkçeye çevrilir (Admin → Yönetici, User → Kullanıcı) -->
+            <dt class="col-sm-4">Rol</dt>
+            <dd class="col-sm-8">@RoleHelper.GetDisplayName(Model.RoleName)</dd>
+
+            <dt class="col-sm-4">Kayıt Tarihi</dt>
+            <dd class="col-sm-8">@Model.CreatedAt.ToString("dd.MM.yyyy HH:mm")</dd>
+        </dl>
+
+        <!-- Bilgi düzenleme ve parola değiştirme sayfalarına geçiş -->
+        <a asp-action="Edit" class="btn btn-primary">Bilgileri Düzenle</a>
+        <a asp-action="ChangePassword" class="btn btn-outline-secondary">Parola Değiştir</a>
+    </div>
+</div>

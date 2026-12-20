@@ -1,0 +1,46 @@
+@model ProfileEditViewModel
+@{
+    ViewData["Title"] = "Bilgileri Düzenle";
+}
+
+<h1 class="h3 mb-3">Bilgileri Düzenle</h1>
+
+<div class="card shadow-sm col-lg-6">
+    <div class="card-body">
+        <!-- E-posta ve rol: sadece gösterim, bu formdan değiştirilemez -->
+        <dl class="row mb-4">
+            <dt class="col-sm-4">E-posta</dt>
+            <dd class="col-sm-8">@Model.Email</dd>
+
+            <dt class="col-sm-4">Rol</dt>
+            <dd class="col-sm-8">@RoleHelper.GetDisplayName(Model.RoleName)</dd>
+        </dl>
+
+        <!-- Düzenleme formu: sadece ad soyad ve departman gönderilir -->
+        <form asp-action="Edit" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <!-- Ad Soyad -->
+            <div class="mb-3">
+                <label asp-for="FullName" class="form-label"></label>
+                <input asp-for="FullName" class="form-control" autocomplete="name" autofocus />
+                <span asp-validation-for="FullName" class="text-danger small"></span>
+            </div>
+
+            <!-- Departman (isteğe bağlı) -->
+            <div class="mb-3">
+                <label asp-for="Department" class="form-label"></label>
+                <input asp-for="Department" class="form-control" placeholder="İsteğe bağlı" />
+                <span asp-validation-for="Department" class="text-danger small"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Vazgeç</a>
+        </form>
+    </div>
+</div>
+
+<!-- İstemci tarafı doğrulama script'leri -->
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
